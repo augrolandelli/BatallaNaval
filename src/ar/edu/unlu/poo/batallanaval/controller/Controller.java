@@ -27,17 +27,20 @@ public class Controller implements IObserver {
             case Evento.GANADOR:
                 this.vista.mostrarJugadorGanador(this.partida.getGanador());
                 break;
+            case Evento.JUGADOR_CONECTADO:
+                this.vista.mostrarJugadorConectado();
+                break;
+            case Evento.JUGADOR_LISTO:
+                this.vista.mostrarJugadorListo();
+                break;
+            case Evento.COMIENZO_PARTIDA:
+                this.vista.mostrarComienzoPartida();
+                break;
         }
     }
 
     public void conectarJugador(String nombre){
         this.partida.setJugador(nombre);
-
-    }
-
-    public String iniciar(){
-        Jugador inicia = this.partida.iniciar();
-        return inicia.getNombre();
     }
 
     public boolean hayGanador(){

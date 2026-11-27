@@ -31,11 +31,8 @@ public class VistaConsola implements IVista{
 
     @Override
     public void mostrarIngresoJugador() {
-        System.out.print("Nombre jugador (1): ");
+        System.out.print("Nombre jugador: ");
         String nombre = this.sc.nextLine();
-        this.controller.conectarJugador(nombre);
-        System.out.print("Nombre jugador (2): ");
-        nombre = this.sc.nextLine();
         this.controller.conectarJugador(nombre);
     }
 
@@ -66,8 +63,23 @@ public class VistaConsola implements IVista{
         this.mostrarIngresoJugador();
         posicionarFlota(1);
         posicionarFlota(2);
-        System.out.println("ARRANCA "+ this.controller.iniciar());
+        System.out.println("ARRANCA "+ this.controller.jugadorActual());
         bucleDisparos();
+    }
+
+    @Override
+    public void mostrarJugadorConectado() {
+        System.out.println("SE CONECTO UN JUGADOR");
+    }
+
+    @Override
+    public void mostrarJugadorListo() {
+        System.out.println("JUGADOR LISTO");
+    }
+
+    @Override
+    public void mostrarComienzoPartida() {
+        System.out.println("ARRANCA X JUGADOR");
     }
 
     public void bucleDisparos(){

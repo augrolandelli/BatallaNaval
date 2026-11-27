@@ -11,4 +11,7 @@ public interface IVista {
     void mostrarDisparo(Resultado r);
     void mostrarJugadorGanador(Jugador j);
     void iniciar();
+    void mostrarJugadorConectado();
+    void mostrarJugadorListo();
+    void mostrarComienzoPartida();
 }

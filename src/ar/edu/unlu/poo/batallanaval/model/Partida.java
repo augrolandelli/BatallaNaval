@@ -30,6 +30,8 @@ public class Partida extends Observable {
             this.jugador2 = j;
         }
         j.addTablero(t);
+        this.jugadorActual = j;
+        notifyObservers(Evento.JUGADOR_CONECTADO);
     }
 
     public void posicionarBarco(Jugador j, Coordenada desde, String o){
@@ -46,9 +48,17 @@ public class Partida extends Observable {
         }
         Barco b = j.getTablero().getProximoBarcoSinPosicionar();
         if(b==null){
-            throw new IllegalArgumentException("No hay barcos a posicionar");
+            throw new PosicionamientoIlegalException("No shay barcos a posicionar.");
         }
         j.getTablero().posicionarBarco(b, desde, orientacion);
+        if(j.getTablero().getProximoBarcoSinPosicionar()==null){
+            notifyObservers(Evento.JUGADOR_LISTO);
+            if(getRival(j)!=null){
+                if(getRival(j).getTablero().getProximoBarcoSinPosicionar()==null){
+                    iniciar();
+                }
+            }
+        }
     }
 
     public Jugador getJugador(int numero){
@@ -66,7 +76,7 @@ public class Partida extends Observable {
     }
 
     public void disparar(Coordenada c){
-        if(termino){
+        if(!jugando){
             throw new IllegalArgumentException("No se puede disparar, la partida ya termino");
         }
         Tablero rival = this.getRival(jugadorActual).getTablero();
@@ -83,10 +93,11 @@ public class Partida extends Observable {
         }else{
             this.jugadorActual = this.getRival(jugadorActual);
             this.notifyObservers(Evento.DISPARO);
+            this.notifyObservers(Evento.CAMBIO_TURNO);
         }
     }
 
-    public Jugador iniciar(){
+    public void iniciar(){
         //elejir al azar quie arranca
         int arranca = alAzar();
         this.jugando = true;
@@ -95,7 +106,7 @@ public class Partida extends Observable {
         }else{
             this.jugadorActual = jugador2;
         }
-        return jugadorActual;
+        notifyObservers(Evento.COMIENZO_PARTIDA);
     }
 
     private int alAzar(){
