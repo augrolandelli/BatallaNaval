@@ -9,4 +9,7 @@ public interface IPartida extends IObservableRemoto {
     int conectarse(String nombre) throws RemoteException;
     List<String> getConectados() throws RemoteException;
     void posicionarBarco(int j, Coordenada desde, String o) throws RemoteException;
+    String getProximoBarco(int numero) throws RemoteException;
+    EstadoCasilla[][] getTableroPropio(int jugador) throws RemoteException;
+    void confirmarIngreso(int numero) throws RemoteException;
 }

@@ -1,6 +1,7 @@
 package main.ar.edu.unlu.poo.batallanaval.view;
 
 import main.ar.edu.unlu.poo.batallanaval.controller.Controller;
+import main.ar.edu.unlu.poo.batallanaval.model.EstadoCasilla;
 import main.ar.edu.unlu.poo.batallanaval.model.Jugador;
 import main.ar.edu.unlu.poo.batallanaval.model.Resultado;
 
@@ -23,4 +24,6 @@ public interface IVista {
 
     void mostrarError(String error);
     void mostrarTablero();
+
+    void mostrarTableroPropio(EstadoCasilla[][] tableroPropio, String proxBarco);
 }

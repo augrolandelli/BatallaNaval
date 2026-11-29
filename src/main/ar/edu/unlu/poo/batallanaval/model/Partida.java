@@ -21,7 +21,7 @@ public class Partida extends ObservableRemoto implements IPartida {
         conectados = new ArrayList<>();
     }
 
-    public void posicionarBarco(int jugador, Coordenada desde, String o) throws RemoteException {
+    public synchronized void posicionarBarco(int jugador, Coordenada desde, String o) throws RemoteException {
         Orientacion orientacion;
         if(o.equals("VERTICAL")){
             orientacion = Orientacion.VERTICAL;
@@ -30,8 +30,8 @@ public class Partida extends ObservableRemoto implements IPartida {
         }else{
             throw new PosicionamientoIlegalException("NO existe esa orientacion para posicionar le barco, solo HORIZONTAL o VERTICAL");
         }
-        if(this.estado == Estado.EN_CURSO){
-            throw new PosicionamientoIlegalException("No se puede mover los barcos una vez arrancada la partida");
+        if(this.estado != Estado.POSICIONANDO_FLOTA){
+            throw new PosicionamientoIlegalException("No se puede mover los barcos en esta instancia");
         }
         Jugador j = this.getJugador(jugador);
         Barco b = j.getTablero().getProximoBarcoSinPosicionar();
@@ -49,6 +49,7 @@ public class Partida extends ObservableRemoto implements IPartida {
         }
     }
 
+    @Override
     public String getProximoBarco(int numero){
         Jugador j = getJugador(numero);
         Barco b = j.getTablero().getProximoBarcoSinPosicionar();
@@ -160,20 +161,47 @@ public class Partida extends ObservableRemoto implements IPartida {
             this.jugador1 = j;
             jugador = 1;
             this.conectados.add(j.getNombre());
-            this.notificarObservadores(Evento.JUGADOR_CONECTADO);
         }else {
             this.conectados.add(j.getNombre());
             this.jugador2 = j;
             jugador = 2;
-            this.notificarObservadores(Evento.JUGADOR_CONECTADO);
-            this.estado = Estado.POSICIONANDO_FLOTA;
-            this.notificarObservadores(Evento.POSICIONAR_FLOTA);
         }
         return jugador;
     }
 
+
     @Override
     public List<String> getConectados() throws RemoteException {
         return List.copyOf(this.conectados);
+    }
+
+    @Override
+    public EstadoCasilla[][] getTableroPropio(int jugador) throws RemoteException {
+        Jugador j = getJugador(jugador);
+        Tablero t = j.getTablero();
+        EstadoCasilla[][] ec = new EstadoCasilla[t.getFilas()][t.getColumnas()];
+        for (Coordenada c : t.getCoordenadas()) {
+            int fila = c.getFila() - 'A';
+            int columna = c.getColumna() - 1;
+            if (t.getBarcoEn(c) == null) {
+                ec[fila][columna] = EstadoCasilla.AGUA;
+            } else {
+                ec[fila][columna] = EstadoCasilla.BARCO;
+            }
+        }
+        return ec;
+    }
+
+    @Override
+    public synchronized void confirmarIngreso(int numero) throws RemoteException {
+        if(this.estado!=Estado.ESPERANDO_JUGADORES){
+            return;
+        }
+        this.notificarObservadores(Evento.JUGADOR_CONECTADO);
+        if(this.jugador2!=null){
+            this.estado = Estado.POSICIONANDO_FLOTA;
+            this.notificarObservadores(Evento.POSICIONAR_FLOTA);
+        }
+
     }
 }

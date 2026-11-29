@@ -1,10 +1,7 @@
 package main.ar.edu.unlu.poo.batallanaval.view;
 
 import main.ar.edu.unlu.poo.batallanaval.controller.Controller;
-import main.ar.edu.unlu.poo.batallanaval.model.DisparoIlegalException;
-import main.ar.edu.unlu.poo.batallanaval.model.Jugador;
-import main.ar.edu.unlu.poo.batallanaval.model.PosicionamientoIlegalException;
-import main.ar.edu.unlu.poo.batallanaval.model.Resultado;
+import main.ar.edu.unlu.poo.batallanaval.model.*;
 
 import java.rmi.RemoteException;
 import java.util.InputMismatchException;
@@ -174,6 +171,11 @@ public class VistaConsola implements IVista{
 
     @Override
     public void mostrarTablero() {
+
+    }
+
+    @Override
+    public void mostrarTableroPropio(EstadoCasilla[][] tableroPropio, String proxBarco) {
 
     }
 

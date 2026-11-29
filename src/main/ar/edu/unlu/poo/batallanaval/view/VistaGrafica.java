@@ -4,8 +4,10 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import main.ar.edu.unlu.poo.batallanaval.controller.Controller;
+import main.ar.edu.unlu.poo.batallanaval.model.EstadoCasilla;
 import main.ar.edu.unlu.poo.batallanaval.model.Jugador;
 
 import java.io.IOException;
@@ -54,13 +56,29 @@ public class VistaGrafica implements IVista{
             PartidaController partidaController = cargar("/juego.fxml");
             partidaController.setController(controlador);
             partidaController.mostrarTablero();
+            this.juego = partidaController;
+        });
+    }
+
+    @Override
+    public void mostrarTableroPropio(EstadoCasilla[][] tableroPropio, String proxBarco) {
+        Platform.runLater(() -> {
+            stage.setTitle("BATALLA NAVAL");
+            this.juego.pintarPropio(tableroPropio);
+            this.juego.avisaProximo(proxBarco);
         });
     }
 
 
-
     @Override
     public void mostrarError(String error) {
-
+        Platform.runLater(() -> {
+            stage.setTitle("BATALLA NAVAL - ERROR");
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("error");
+            alert.setHeaderText(null);
+            alert.setContentText(error);
+            alert.showAndWait();
+        });
     }
 }

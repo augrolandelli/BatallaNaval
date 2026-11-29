@@ -30,6 +30,9 @@ public class Controller implements IControladorRemoto {
 
     @Override
     public void actualizar(IObservableRemoto iObservableRemoto, Object o) throws RemoteException {
+        if(this.jugador == 0){
+            return;
+        }
         if (o instanceof Evento evento) {
             switch (evento) {
                 case JUGADOR_CONECTADO -> {
@@ -37,7 +40,9 @@ public class Controller implements IControladorRemoto {
                 }
                 case POSICIONAR_FLOTA -> {
                     this.vista.mostrarTablero();
+                    this.refrescarTablero();
                 }
+
             }
         }
     }
@@ -53,14 +58,26 @@ public class Controller implements IControladorRemoto {
         }
         try{
             this.jugador = this.partida.conectarse(nombre);
-            if(this.jugador == 1){
-                this.vista.mostrarSala(this.partida.getConectados());
-            }
+            partida.confirmarIngreso(this.jugador);
 
-        } catch (RemoteException e) {
+        } catch (RemoteException | IllegalArgumentException e) {
             vista.mostrarError(e.getMessage());
         }
         return this.jugador;
+    }
+
+    public void posicionarBarco(char letra, int c, String horizontal) {
+        try {
+            this.partida.posicionarBarco(this.jugador, new Coordenada(letra,c), horizontal);
+            this.refrescarTablero();
+        } catch (RemoteException | PosicionamientoIlegalException e) {
+            this.vista.mostrarError(e.getMessage());
+        }
+
+    }
+
+    private void refrescarTablero() throws RemoteException {
+        this.vista.mostrarTableroPropio(this.partida.getTableroPropio(this.jugador), this.partida.getProximoBarco(this.jugador));
     }
 
     /*

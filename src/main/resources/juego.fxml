@@ -131,6 +131,10 @@
                     <Label style="-fx-text-fill: #bae6fd; -fx-font-weight: bold;"
                            styleClass="etiqueta-tablero"
                            text="TU FLOTA" />
+                    <Label fx:id="lblProximoBarco"
+                           style="-fx-text-fill: #7dd3fc; -fx-font-weight: bold;"
+                           styleClass="proximo-barco"
+                           text="" />
 
                     <GridPane fx:id="gridTableroPropio"
                               alignment="CENTER"
