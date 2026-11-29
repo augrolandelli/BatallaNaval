@@ -1,0 +1,108 @@
+package main.ar.edu.unlu.poo.batallanaval.controller;
+
+import ar.edu.unlu.rmimvc.RMIMVCException;
+import ar.edu.unlu.rmimvc.cliente.Cliente;
+import ar.edu.unlu.rmimvc.cliente.IControladorRemoto;
+import ar.edu.unlu.rmimvc.observer.IObservableRemoto;
+import javafx.scene.control.Alert;
+import main.ar.edu.unlu.poo.batallanaval.model.*;
+import main.ar.edu.unlu.poo.batallanaval.view.IVista;
+
+import java.rmi.RemoteException;
+import java.util.Locale;
+
+public class Controller implements IControladorRemoto {
+    private IVista vista;
+    private IPartida partida;
+    private int jugador;
+
+    public Controller(){
+    }
+
+    public void setVista(IVista vista) {
+        this.vista = vista;
+    }
+
+    @Override
+    public <T extends IObservableRemoto> void setModeloRemoto(T partida) throws RemoteException {
+        this.partida = (IPartida) partida;
+    }
+
+    @Override
+    public void actualizar(IObservableRemoto iObservableRemoto, Object o) throws RemoteException {
+        if (o instanceof Evento evento) {
+            switch (evento) {
+                case JUGADOR_CONECTADO -> {
+                    this.vista.mostrarSala(this.partida.getConectados());
+                }
+                case POSICIONAR_FLOTA -> {
+                    this.vista.mostrarTablero();
+                }
+            }
+        }
+    }
+
+    public int conectarse(String nombre, String ipCliente, String puertoCliente, String ipServidor, String puertoServidor) throws RemoteException {
+        try {
+            Cliente cliente = new Cliente(ipCliente, Integer.parseInt(puertoCliente.trim()),
+                    ipServidor.trim(), Integer.parseInt(puertoServidor.trim()));
+            cliente.iniciar(this);
+        } catch (RemoteException | RMIMVCException | NumberFormatException e) {
+            this.vista.mostrarError(e.getMessage());
+            System.exit(1);
+        }
+        try{
+            this.jugador = this.partida.conectarse(nombre);
+            if(this.jugador == 1){
+                this.vista.mostrarSala(this.partida.getConectados());
+            }
+
+        } catch (RemoteException e) {
+            vista.mostrarError(e.getMessage());
+        }
+        return this.jugador;
+    }
+
+    /*
+
+    public void abandonar() {
+    }
+
+    public boolean hayGanador(){
+        if(this.partida.getGanador()==null){
+            return false;
+        }
+        return true;
+    }
+
+    public void disparar(char fila, int columna){
+        this.partida.disparar(new Coordenada(fila,columna));
+    }
+
+    public String jugadorActual(){
+        return this.partida.getJugadorActual().getNombre();
+    }
+
+    public String proximoBarco(int jugador){
+        Jugador j = this.partida.getJugador(jugador);
+        Barco b = this.partida.getProximoBarco(j);
+        return "Posicionar '" + b.getNombre() +"' (" + b.getLugares() + ")";
+    }
+
+    public boolean faltanPosicionarBarcos(int jugador){
+        Jugador j = this.partida.getJugador(jugador);
+        if(this.partida.getProximoBarco(j)==null){
+            return false;
+        }else{
+            return true;
+        }
+    }
+
+    public void posicionarBarco(int jugador, char fila, int columna, String orientacion){
+        Jugador j = this.partida.getJugador(jugador);
+        orientacion = orientacion.toUpperCase(Locale.ROOT);
+        this.partida.posicionarBarco(j,new Coordenada(fila,columna),orientacion);
+    }
+
+    */
+}

@@ -1,0 +1,179 @@
+package main.ar.edu.unlu.poo.batallanaval.model;
+
+import ar.edu.unlu.rmimvc.observer.ObservableRemoto;
+
+import java.rmi.RemoteException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+public class Partida extends ObservableRemoto implements IPartida {
+    private Jugador jugador1;
+    private Jugador jugador2;
+    private Estado estado;
+    private Jugador jugadorActual;
+    private Resultado ultimoResultado;
+    private Jugador ganador;
+    private List<String> conectados;
+
+    public Partida(){
+        this.estado = Estado.ESPERANDO_JUGADORES;
+        conectados = new ArrayList<>();
+    }
+
+    public void posicionarBarco(int jugador, Coordenada desde, String o) throws RemoteException {
+        Orientacion orientacion;
+        if(o.equals("VERTICAL")){
+            orientacion = Orientacion.VERTICAL;
+        }else if(o.equals("HORIZONTAL")){
+            orientacion = Orientacion.HORIZONTAL;
+        }else{
+            throw new PosicionamientoIlegalException("NO existe esa orientacion para posicionar le barco, solo HORIZONTAL o VERTICAL");
+        }
+        if(this.estado == Estado.EN_CURSO){
+            throw new PosicionamientoIlegalException("No se puede mover los barcos una vez arrancada la partida");
+        }
+        Jugador j = this.getJugador(jugador);
+        Barco b = j.getTablero().getProximoBarcoSinPosicionar();
+        if(b==null){
+            throw new PosicionamientoIlegalException("No shay barcos a posicionar.");
+        }
+        j.getTablero().posicionarBarco(b, desde, orientacion);
+        if(j.getTablero().getProximoBarcoSinPosicionar()==null){
+            notificarObservadores(Evento.JUGADOR_LISTO);
+            if(getRival(j)!=null){
+                if(getRival(j).getTablero().getProximoBarcoSinPosicionar()==null){
+                    iniciar();
+                }
+            }
+        }
+    }
+
+    public String getProximoBarco(int numero){
+        Jugador j = getJugador(numero);
+        Barco b = j.getTablero().getProximoBarcoSinPosicionar();
+        if(b==null){
+            return null;
+        }
+        return b.getNombre() + "(" + b.getLugares() + ")";
+
+    }
+
+    private Jugador getJugador(int numero){
+        if(numero == 1){
+            return this.jugador1;
+        }else if(numero == 2){
+            return this.jugador2;
+        }else{
+            throw new IllegalArgumentException("No existe un jugador con ese numero");
+        }
+    }
+
+    public String getNombreJugador(int numero){
+        if(numero == 1){
+            return this.jugador1.getNombre();
+        }else if(numero == 2){
+            return this.jugador2.getNombre();
+        }else{
+            throw new IllegalArgumentException("No existe un jugador con ese numero");
+        }
+    }
+
+    public Barco getProximoBarco(Jugador j){
+        return j.getTablero().getProximoBarcoSinPosicionar();
+    }
+
+    public void disparar(Coordenada c) throws RemoteException {
+        if(this.estado.equals(Estado.TERMINADA)){
+            throw new IllegalArgumentException("No se puede disparar, la partida ya termino");
+        }
+        Tablero rival = this.getRival(jugadorActual).getTablero();
+        Resultado disparo = rival.disparar(c);
+        this.ultimoResultado = disparo;
+
+        if(rival.todosHundidos()){
+            this.ganador = this.jugadorActual;
+            this.estado = Estado.TERMINADA;
+            this.notificarObservadores(Evento.GANADOR);
+        }else if (disparo == Resultado.REPETIDO) {
+            this.notificarObservadores(Evento.DISPARO);
+        }else{
+            this.jugadorActual = this.getRival(jugadorActual);
+            this.notificarObservadores(Evento.DISPARO);
+            this.notificarObservadores(Evento.CAMBIO_TURNO);
+        }
+    }
+
+    public void iniciar() throws RemoteException {
+        //elejir al azar quie arranca
+        int arranca = alAzar();
+        this.estado = Estado.EN_CURSO;
+        if(arranca == 1){
+            this.jugadorActual = jugador1;
+        }else{
+            this.jugadorActual = jugador2;
+        }
+        notificarObservadores(Evento.COMIENZO_PARTIDA);
+    }
+
+    private int alAzar(){
+        Random rand = new Random();
+        return rand.nextBoolean() ? 1 : 2;
+    }
+
+    public Jugador getJugadorActual(){
+        return this.jugadorActual;
+    }
+
+    public Jugador getRival(Jugador j){
+        if(j.equals(jugador1)){
+            return jugador2;
+        }else{
+            return jugador1;
+        }
+    }
+
+    public Resultado getUltimoResultado(){
+        return this.ultimoResultado;
+    }
+
+    public Jugador getGanador(){
+        return this.ganador;
+    }
+
+    public Jugador getJugador1(){
+        return this.jugador1;
+    }
+    public Jugador getJugador2(){
+        return this.jugador2;
+    }
+
+    @Override
+    public synchronized int conectarse(String nombre) throws RemoteException {
+        Tablero t = new Tablero(10, 10);
+        Jugador j = new Jugador(nombre);
+        int jugador;
+        j.addTablero(t);
+        if(this.jugador1!=null && this.jugador2 != null){
+            throw new IllegalArgumentException("Ya se ingresaron los dos jugadores");
+        }else if(this.jugador1 ==null){
+            this.jugador1 = j;
+            jugador = 1;
+            this.conectados.add(j.getNombre());
+            this.notificarObservadores(Evento.JUGADOR_CONECTADO);
+        }else {
+            this.conectados.add(j.getNombre());
+            this.jugador2 = j;
+            jugador = 2;
+            this.notificarObservadores(Evento.JUGADOR_CONECTADO);
+            this.estado = Estado.POSICIONANDO_FLOTA;
+            this.notificarObservadores(Evento.POSICIONAR_FLOTA);
+        }
+        return jugador;
+    }
+
+    @Override
+    public List<String> getConectados() throws RemoteException {
+        return List.copyOf(this.conectados);
+    }
+}

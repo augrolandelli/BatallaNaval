@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="920.0" prefWidth="640.0"
+            style="-fx-background-color: linear-gradient(to bottom, #0b192c, #102a43);"
+            styleClass="fondo-principal"
+            stylesheets="@css/batalla-naval.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="main.ar.edu.unlu.poo.batallanaval.view.PartidaController">
+
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="Partida">
+                    <MenuItem fx:id="miAbandonar" text="Abandonar" />
+                </Menu>
+                <Menu text="Ayuda">
+                    <MenuItem text="Reglas" />
+                </Menu>
+            </MenuBar>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background-color: transparent; -fx-background: transparent;"
+                    styleClass="scroll-transparente"
+                    BorderPane.alignment="CENTER">
+            <VBox alignment="CENTER" spacing="28.0">
+                <padding>
+                    <Insets top="14.0" right="20.0" bottom="28.0" left="20.0" />
+                </padding>
+
+                <!-- Tablero del contrincante -->
+                <VBox alignment="CENTER"
+                      spacing="10.0"
+                      style="-fx-background-color: #16324f; -fx-background-radius: 10; -fx-border-color: #3b6998; -fx-border-width: 2; -fx-border-radius: 10;"
+                      styleClass="marco-tablero">
+                    <padding>
+                        <Insets top="12.0" right="14.0" bottom="14.0" left="14.0" />
+                    </padding>
+                    <Label style="-fx-text-fill: #bae6fd; -fx-font-weight: bold;"
+                           styleClass="etiqueta-tablero"
+                           text="RADAR ENEMIGO (OBJETIVO)" />
+
+                    <!-- 11x11: col 0 = A..J, fila 0 = 1..10, celdas de juego en filas 1..10 y cols 1..10 -->
+                    <GridPane fx:id="gridTableroEnemigo"
+                              alignment="CENTER"
+                              hgap="2.0"
+                              vgap="2.0"
+                              maxHeight="-Infinity"
+                              maxWidth="-Infinity"
+                              prefHeight="390.0"
+                              prefWidth="390.0"
+                              style="-fx-background-color: #0c2238; -fx-border-color: #60a5fa; -fx-border-width: 1.5;"
+                              styleClass="grilla-naval">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="30.0" minWidth="28.0" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints prefHeight="30.0" minHeight="28.0" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                        </rowConstraints>
+                        <children>
+                            <!-- Fila superior: 1 al 10 -->
+                            <Label text="1" styleClass="coord-label" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="2" styleClass="coord-label" GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="3" styleClass="coord-label" GridPane.columnIndex="3" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="4" styleClass="coord-label" GridPane.columnIndex="4" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="5" styleClass="coord-label" GridPane.columnIndex="5" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="6" styleClass="coord-label" GridPane.columnIndex="6" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="7" styleClass="coord-label" GridPane.columnIndex="7" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="8" styleClass="coord-label" GridPane.columnIndex="8" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="9" styleClass="coord-label" GridPane.columnIndex="9" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="10" styleClass="coord-label" GridPane.columnIndex="10" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+
+                            <!-- Columna izquierda: A a la J -->
+                            <Label text="A" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                            <Label text="B" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                            <Label text="C" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+                            <Label text="D" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
+                            <Label text="E" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+                            <Label text="F" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="6" GridPane.valignment="CENTER" />
+                            <Label text="G" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="7" GridPane.valignment="CENTER" />
+                            <Label text="H" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="8" GridPane.valignment="CENTER" />
+                            <Label text="I" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="9" GridPane.valignment="CENTER" />
+                            <Label text="J" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="10" GridPane.valignment="CENTER" />
+                        </children>
+                    </GridPane>
+                </VBox>
+
+                <!-- Tablero propio -->
+                <VBox alignment="CENTER"
+                      spacing="10.0"
+                      style="-fx-background-color: #16324f; -fx-background-radius: 10; -fx-border-color: #3b6998; -fx-border-width: 2; -fx-border-radius: 10;"
+                      styleClass="marco-tablero">
+                    <padding>
+                        <Insets top="12.0" right="14.0" bottom="14.0" left="14.0" />
+                    </padding>
+                    <Label style="-fx-text-fill: #bae6fd; -fx-font-weight: bold;"
+                           styleClass="etiqueta-tablero"
+                           text="TU FLOTA" />
+
+                    <GridPane fx:id="gridTableroPropio"
+                              alignment="CENTER"
+                              hgap="2.0"
+                              vgap="2.0"
+                              maxHeight="-Infinity"
+                              maxWidth="-Infinity"
+                              prefHeight="390.0"
+                              prefWidth="390.0"
+                              style="-fx-background-color: #0c2238; -fx-border-color: #60a5fa; -fx-border-width: 1.5;"
+                              styleClass="grilla-naval">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="30.0" minWidth="28.0" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                            <ColumnConstraints percentWidth="8.5" />
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints prefHeight="30.0" minHeight="28.0" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                            <RowConstraints percentHeight="8.5" />
+                        </rowConstraints>
+                        <children>
+                            <!-- Fila superior: 1 al 10 -->
+                            <Label text="1" styleClass="coord-label" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="2" styleClass="coord-label" GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="3" styleClass="coord-label" GridPane.columnIndex="3" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="4" styleClass="coord-label" GridPane.columnIndex="4" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="5" styleClass="coord-label" GridPane.columnIndex="5" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="6" styleClass="coord-label" GridPane.columnIndex="6" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="7" styleClass="coord-label" GridPane.columnIndex="7" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="8" styleClass="coord-label" GridPane.columnIndex="8" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="9" styleClass="coord-label" GridPane.columnIndex="9" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+                            <Label text="10" styleClass="coord-label" GridPane.columnIndex="10" GridPane.rowIndex="0" GridPane.halignment="CENTER" />
+
+                            <!-- Columna izquierda: A a la J -->
+                            <Label text="A" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                            <Label text="B" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
+                            <Label text="C" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
+                            <Label text="D" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.valignment="CENTER" />
+                            <Label text="E" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+                            <Label text="F" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="6" GridPane.valignment="CENTER" />
+                            <Label text="G" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="7" GridPane.valignment="CENTER" />
+                            <Label text="H" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="8" GridPane.valignment="CENTER" />
+                            <Label text="I" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="9" GridPane.valignment="CENTER" />
+                            <Label text="J" styleClass="coord-label" GridPane.columnIndex="0" GridPane.rowIndex="10" GridPane.valignment="CENTER" />
+                        </children>
+                    </GridPane>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,292 @@
+/* Fondo general y contenedor */
+.fondo-principal {
+    -fx-background-color: linear-gradient(to bottom, #071322, #0e243b, #133152);
+}
+
+.scroll-transparente,
+.scroll-transparente > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+/* Encabezado y estados */
+.titulo-juego {
+    -fx-text-fill: #f0f9ff;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.estado-turno {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Marco de cada tablero */
+.marco-tablero {
+    -fx-background-color: #122a46;
+    -fx-background-radius: 12px;
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 2px;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 16, 0.25, 0, 6);
+}
+
+.etiqueta-tablero {
+    -fx-text-fill: #bae6fd;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Grilla 11x11 (coordenadas + 10x10 celdas) */
+.grilla-naval {
+    -fx-background-color: #07192b;
+    -fx-border-color: #60a5fa;
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px;
+}
+
+/* Coordenadas A-J y 1-10 */
+.coord-label {
+    -fx-text-fill: #7dd3fc;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+/* Celdas delimitada: agua por defecto */
+.celda-agua {
+    -fx-background-color: #133b5c;
+    -fx-text-fill: #e0f2fe;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 3px;
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-padding: 0;
+}
+
+.celda-agua:hover {
+    -fx-background-color: #1e6091;
+    -fx-border-color: #bae6fd;
+    -fx-border-width: 1.5px;
+    -fx-cursor: hand;
+}
+
+/* Barco propio (o visible) */
+.celda-barco {
+    -fx-background-color: #475569;
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 3px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 3px;
+    -fx-padding: 0;
+}
+
+/* Disparo al agua / fallado */
+.celda-fallo {
+    -fx-background-color: #183452;
+    -fx-text-fill: #7dd3fc;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 3px;
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-padding: 0;
+}
+
+/* Impacto en barco (tocado) */
+.celda-tocado {
+    -fx-background-color: #ea580c;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 3px;
+    -fx-border-color: #fed7aa;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 3px;
+    -fx-padding: 0;
+}
+
+/* Barco hundido */
+.celda-hundido {
+    -fx-background-color: #b91c1c;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 3px;
+    -fx-border-color: #fecaca;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 3px;
+    -fx-padding: 0;
+}
+
+/* Celda deshabilitada (manteniendo contraste) */
+.celda-agua:disabled,
+.celda-barco:disabled,
+.celda-fallo:disabled,
+.celda-tocado:disabled,
+.celda-hundido:disabled {
+    -fx-opacity: 0.95;
+}
+
+.codigo-sala {
+    -fx-background-color: #07192b;
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 5px;
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+}
+
+.estado-espera {
+    -fx-text-fill: #fbbf24;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.separador-naval {
+    -fx-opacity: 0.35;
+}
+
+.tarjeta-jugador {
+    -fx-background-color: #0b2138;
+    -fx-background-radius: 8px;
+    -fx-border-color: #2b547e;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+}
+
+.etiqueta-rol {
+    -fx-text-fill: #7dd3fc;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.nombre-jugador {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.badge-listo {
+    -fx-text-fill: #4ade80;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.badge-esperando {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.campo-naval {
+    -fx-background-color: #07192b;
+    -fx-text-fill: #f0f9ff;
+    -fx-prompt-text-fill: #64748b;
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8 10 8 10;
+}
+
+.log-naval {
+    -fx-control-inner-background: #07192b;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 12px;
+    -fx-border-color: #2b547e;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.btn-primario {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #0369a1;
+}
+
+.btn-primario:disabled {
+    -fx-opacity: 0.45;
+}
+
+.btn-secundario {
+    -fx-background-color: #1e3a5f;
+    -fx-text-fill: #e0f2fe;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 5px;
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.btn-secundario:hover {
+    -fx-background-color: #264b78;
+}
+
+.btn-peligro {
+    -fx-background-color: #7f1d1d;
+    -fx-text-fill: #fecaca;
+    -fx-font-weight: bold;
+    -fx-padding: 10 18 10 18;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #991b1b;
+}
+
+.texto-error {
+    -fx-text-fill: #f87171;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.logo-ingreso {
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.25), 14, 0.2, 0, 4);
+}
+
+.panel-red-secundario {
+    -fx-background-color: rgba(0, 0, 0, 0.22);
+    -fx-border-color: rgba(255, 255, 255, 0.14);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.etiqueta-red-secundaria {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-opacity: 0.72;
+}
+
+.etiqueta-campo-red {
+    -fx-font-size: 11px;
+    -fx-opacity: 0.85;
+}
+
+.campo-red-compacto,
+.combo-red {
+    -fx-font-size: 12px;
+    -fx-pref-height: 28px;
+}

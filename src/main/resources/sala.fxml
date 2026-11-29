@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER"
+      prefHeight="420.0"
+      prefWidth="420.0"
+      spacing="15.0"
+      styleClass="mesa"
+      stylesheets=""
+      xmlns="http://javafx.com/javafx/27.0.1.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.ar.edu.unlu.poo.batallanaval.view.SalaController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Label style="-fx-font-size: 32px; -fx-font-weight: bold;" text="BATALLA NAVAL" />
+    <Label text="Sala de espera" />
+    <ListView fx:id="lstJugadores" focusTraversable="false" prefHeight="200.0" />
+    <Label fx:id="lblEspera" text="Esperando…" wrapText="true" />
+</VBox>

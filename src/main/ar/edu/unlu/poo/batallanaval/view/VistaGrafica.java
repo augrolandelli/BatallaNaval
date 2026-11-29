@@ -1,0 +1,66 @@
+package main.ar.edu.unlu.poo.batallanaval.view;
+
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import main.ar.edu.unlu.poo.batallanaval.controller.Controller;
+import main.ar.edu.unlu.poo.batallanaval.model.Jugador;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.rmi.RemoteException;
+import java.util.List;
+
+public class VistaGrafica implements IVista{
+    private final Stage stage;
+    private final Controller controlador;
+    private PartidaController juego;
+
+    public VistaGrafica(Stage stage, Controller controlador) {
+        this.stage = stage;
+        this.controlador = controlador;
+        IngresoController ingreso = cargar("/ingreso.fxml");
+        ingreso.setController(controlador);
+    }
+
+    private <T> T cargar(String rutaFxml) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFxml));
+            Parent raiz = loader.load();
+            stage.setScene(new Scene(raiz));
+            stage.show();
+            return loader.getController();
+        } catch (IOException e) {
+            throw new UncheckedIOException("No se pudo cargar " + rutaFxml, e);
+        }
+    }
+
+    @Override
+    public void mostrarSala(List<String> conectados) {
+        Platform.runLater(() -> {
+            stage.setTitle("BATALLA NAVAL");
+            SalaController sala = cargar("/sala.fxml");
+            sala.setController(controlador);
+            sala.mostrar(conectados);
+        });
+    }
+
+    @Override
+    public void mostrarTablero() {
+        Platform.runLater(() -> {
+            stage.setTitle("BATALLA NAVAL");
+            PartidaController partidaController = cargar("/juego.fxml");
+            partidaController.setController(controlador);
+            partidaController.mostrarTablero();
+        });
+    }
+
+
+
+    @Override
+    public void mostrarError(String error) {
+
+    }
+}
