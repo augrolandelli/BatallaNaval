@@ -185,7 +185,7 @@ public class VistaConsola implements IVista{
     }
 
     @Override
-    public void mostrarGanador(String nombre) {
+    public void mostrarGanador(String nombre, List<String> top5) {
 
     }
 

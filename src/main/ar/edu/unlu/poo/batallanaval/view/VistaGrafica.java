@@ -78,12 +78,20 @@ public class VistaGrafica implements IVista{
     }
 
     @Override
-    public void mostrarGanador(String nombre) {
+    public void mostrarGanador(String nombre, List<String> top5) {
         Platform.runLater(() -> {
             stage.setTitle("BATALLA NAVAL");
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("HAY UN GANADOR");
-            alert.setContentText(nombre + " ha ganado la partida!");
+
+            StringBuilder texto = new StringBuilder();
+            texto.append(nombre).append(" ganó la partida!\n\n");
+            texto.append("===TOP 5===\n");
+
+            for (int i = 0; i < top5.size(); i++) {
+                texto.append(i + 1).append(". ").append(top5.get(i)).append("\n");
+            }
+            alert.setContentText(texto.toString());
             alert.showAndWait();
         });
     }
@@ -103,8 +111,6 @@ public class VistaGrafica implements IVista{
         });
 
     }
-
-
 
 
     @Override

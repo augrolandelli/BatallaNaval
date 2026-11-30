@@ -1,7 +1,10 @@
 package main.ar.edu.unlu.poo.batallanaval.model;
 
 import ar.edu.unlu.rmimvc.observer.ObservableRemoto;
+import main.ar.edu.unlu.poo.batallanaval.persistencia.Historial;
+import main.ar.edu.unlu.poo.batallanaval.persistencia.Persistencia;
 
+import java.io.IOException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,10 +18,22 @@ public class Partida extends ObservableRemoto implements IPartida {
     private Resultado ultimoResultado;
     private Jugador ganador;
     private List<String> conectados;
+    private Historial historial;
 
     public Partida(){
         this.estado = Estado.ESPERANDO_JUGADORES;
         conectados = new ArrayList<>();
+
+        if(Persistencia.existeArchivo("historial.dat")){
+            try{
+                this.historial = (Historial) Persistencia.recuperar("historial.dat");
+            }catch(IOException | ClassNotFoundException e){
+                this.historial = new Historial();
+                System.out.println(e.getMessage());
+            }
+        }else{
+            this.historial = new Historial();
+        }
     }
 
     public synchronized void posicionarBarco(int jugador, Coordenada desde, String o) throws RemoteException {
@@ -99,6 +114,13 @@ public class Partida extends ObservableRemoto implements IPartida {
             this.ganador = this.jugadorActual;
             this.estado = Estado.TERMINADA;
             this.notificarObservadores(Evento.GANADOR);
+            historial.registrarVictoria(this.ganador.getNombre());
+            historial.registrarDerrota(this.getRival(this.ganador).getNombre());
+            try{
+                Persistencia.guardar(historial, "historial.dat");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }else if (disparo == Resultado.REPETIDO) {
             this.notificarObservadores(Evento.DISPARO);
         }else{
@@ -106,6 +128,10 @@ public class Partida extends ObservableRemoto implements IPartida {
             this.notificarObservadores(Evento.DISPARO);
             this.notificarObservadores(Evento.CAMBIO_TURNO);
         }
+    }
+
+    public List<String> getTop5(){
+        return this.historial.getTop5();
     }
 
     @Override

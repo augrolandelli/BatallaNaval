@@ -9,6 +9,7 @@ import main.ar.edu.unlu.poo.batallanaval.model.*;
 import main.ar.edu.unlu.poo.batallanaval.view.IVista;
 
 import java.rmi.RemoteException;
+import java.util.List;
 import java.util.Locale;
 
 public class Controller implements IControladorRemoto {
@@ -60,7 +61,8 @@ public class Controller implements IControladorRemoto {
                     this.vista.mostrarTableroRival(partida.getTableroRival(this.jugador), null);
                     this.vista.turno(false);
                     String ganador = this.partida.getGanador();
-                    this.vista.mostrarGanador(ganador);
+                    List<String> top5 = this.partida.getTop5();
+                    this.vista.mostrarGanador(ganador, top5);
                 }
 
             }

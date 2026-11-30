@@ -16,7 +16,7 @@ public interface IVista {
 
     void mostrarTableroPropio(EstadoCasilla[][] tableroPropio, String proxBarco);
     void mostrarTableroRival(EstadoCasilla[][] tableroRival, String proxBarco);
-    void mostrarGanador(String nombre);
+    void mostrarGanador(String nombre, List<String> top5);
     void comienzoPartida();
     void turno(boolean turno);
 }
