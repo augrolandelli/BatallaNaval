@@ -84,9 +84,12 @@ public class Partida extends ObservableRemoto implements IPartida {
         return j.getTablero().getProximoBarcoSinPosicionar();
     }
 
-    public void disparar(Coordenada c) throws RemoteException {
-        if(this.estado.equals(Estado.TERMINADA)){
-            throw new IllegalArgumentException("No se puede disparar, la partida ya termino");
+    public synchronized void disparar(int numero, Coordenada c) throws RemoteException {
+        if(!this.estado.equals(Estado.EN_CURSO)){
+            throw new DisparoIlegalException("No se puede disparar, la partida no esta en curso");
+        }
+        if(numero != getTurno()){
+            throw new DisparoIlegalException("No es tu turno");
         }
         Tablero rival = this.getRival(jugadorActual).getTablero();
         Resultado disparo = rival.disparar(c);
@@ -103,6 +106,28 @@ public class Partida extends ObservableRemoto implements IPartida {
             this.notificarObservadores(Evento.DISPARO);
             this.notificarObservadores(Evento.CAMBIO_TURNO);
         }
+    }
+
+    @Override
+    public EstadoCasilla[][] getTableroRival(int numero) throws RemoteException{
+        Jugador jugador = getJugador(numero);
+        Jugador j = getRival(jugador);
+        Tablero t = j.getTablero();
+        EstadoCasilla[][] ec = new EstadoCasilla[t.getFilas()][t.getColumnas()];
+        for (Coordenada c : t.getCoordenadas()) {
+            int fila = c.getFila() - 'A';
+            int columna = c.getColumna() - 1;
+            if (!t.fueDisparada(c)) {
+                ec[fila][columna] = EstadoCasilla.DESCONOCIDO;
+            } else if( t.fueDisparada(c) && t.getBarcoEn(c)==null) {
+                ec[fila][columna] = EstadoCasilla.AGUA;
+            }else if( t.fueDisparada(c) && t.getBarcoEn(c)!=null && t.getBarcoEn(c).isHundido()) {
+                ec[fila][columna] = EstadoCasilla.HUNDIDO;
+            }else if( t.fueDisparada(c) && t.getBarcoEn(c)!=null && !t.getBarcoEn(c).isHundido()) {
+                ec[fila][columna] = EstadoCasilla.TOCADO;
+            }
+        }
+        return ec;
     }
 
     public void iniciar() throws RemoteException {
@@ -138,8 +163,8 @@ public class Partida extends ObservableRemoto implements IPartida {
         return this.ultimoResultado;
     }
 
-    public Jugador getGanador(){
-        return this.ganador;
+    public String getGanador(){
+        return this.ganador.getNombre();
     }
 
     public Jugador getJugador1(){
@@ -185,6 +210,10 @@ public class Partida extends ObservableRemoto implements IPartida {
             int columna = c.getColumna() - 1;
             if (t.getBarcoEn(c) == null) {
                 ec[fila][columna] = EstadoCasilla.AGUA;
+            }else if (t.fueDisparada(c) && t.getBarcoEn(c).isHundido()) {
+                ec[fila][columna] = EstadoCasilla.HUNDIDO;
+            }else if (t.fueDisparada(c) && !t.getBarcoEn(c).isHundido()) {
+                ec[fila][columna] = EstadoCasilla.TOCADO;
             } else {
                 ec[fila][columna] = EstadoCasilla.BARCO;
             }
@@ -203,5 +232,17 @@ public class Partida extends ObservableRemoto implements IPartida {
             this.notificarObservadores(Evento.POSICIONAR_FLOTA);
         }
 
+    }
+
+    @Override
+    public int getTurno() throws RemoteException{
+        if(jugadorActual == null){
+            return 0;
+        }
+        if(jugadorActual.equals(jugador1)){
+            return 1;
+        }else{
+            return 2;
+        }
     }
 }

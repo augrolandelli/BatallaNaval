@@ -55,7 +55,6 @@ public class VistaGrafica implements IVista{
             stage.setTitle("BATALLA NAVAL");
             PartidaController partidaController = cargar("/juego.fxml");
             partidaController.setController(controlador);
-            partidaController.mostrarTablero();
             this.juego = partidaController;
         });
     }
@@ -68,6 +67,44 @@ public class VistaGrafica implements IVista{
             this.juego.avisaProximo(proxBarco);
         });
     }
+
+    @Override
+    public void mostrarTableroRival(EstadoCasilla[][] tableroRival, String proxBarco) {
+        Platform.runLater(() -> {
+            stage.setTitle("BATALLA NAVAL");
+            this.juego.pintarRival(tableroRival);
+            this.juego.avisaProximo(proxBarco);
+        });
+    }
+
+    @Override
+    public void mostrarGanador(String nombre) {
+        Platform.runLater(() -> {
+            stage.setTitle("BATALLA NAVAL");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("HAY UN GANADOR");
+            alert.setContentText(nombre + " ha ganado la partida!");
+            alert.showAndWait();
+        });
+    }
+
+    @Override
+    public void comienzoPartida() {
+        Platform.runLater(() -> {
+            this.juego.comienzoPartida();
+        });
+
+    }
+
+    @Override
+    public void turno(boolean turno) {
+        Platform.runLater(() -> {
+            this.juego.habilitarDisparo(turno);
+        });
+
+    }
+
+
 
 
     @Override

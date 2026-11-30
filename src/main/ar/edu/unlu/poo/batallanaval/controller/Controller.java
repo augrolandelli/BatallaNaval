@@ -42,6 +42,26 @@ public class Controller implements IControladorRemoto {
                     this.vista.mostrarTablero();
                     this.refrescarTablero();
                 }
+                case DISPARO -> {
+                    this.refrescarTablero();
+                    this.vista.mostrarTableroRival(partida.getTableroRival(this.jugador), null);
+                }
+                case COMIENZO_PARTIDA -> {
+                    this.vista.comienzoPartida();
+                    int turno = this.partida.getTurno();
+                    this.vista.turno(turno == this.jugador);
+                }
+                case CAMBIO_TURNO -> {
+                    int turno = this.partida.getTurno();
+                    this.vista.turno(turno == this.jugador);
+                }
+                case GANADOR -> {
+                    this.refrescarTablero();
+                    this.vista.mostrarTableroRival(partida.getTableroRival(this.jugador), null);
+                    this.vista.turno(false);
+                    String ganador = this.partida.getGanador();
+                    this.vista.mostrarGanador(ganador);
+                }
 
             }
         }
@@ -80,6 +100,15 @@ public class Controller implements IControladorRemoto {
         this.vista.mostrarTableroPropio(this.partida.getTableroPropio(this.jugador), this.partida.getProximoBarco(this.jugador));
     }
 
+    public void disparar(char fila, int columna){
+        try{
+            this.partida.disparar(this.jugador, new Coordenada(fila,columna));
+        } catch (RemoteException | DisparoIlegalException | IllegalArgumentException e) {
+            this.vista.mostrarError(e.getMessage());
+        }
+
+    }
+
     /*
 
     public void abandonar() {
@@ -92,9 +121,7 @@ public class Controller implements IControladorRemoto {
         return true;
     }
 
-    public void disparar(char fila, int columna){
-        this.partida.disparar(new Coordenada(fila,columna));
-    }
+
 
     public String jugadorActual(){
         return this.partida.getJugadorActual().getNombre();

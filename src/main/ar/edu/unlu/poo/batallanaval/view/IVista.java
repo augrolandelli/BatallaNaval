@@ -9,21 +9,14 @@ import java.rmi.RemoteException;
 import java.util.List;
 
 public interface IVista {
-    /*
-    void setControlador(Controller c);
-    void mostrarTablero(Jugador j);
-    void mostrarIngresoJugador();
-    void mostrarDisparo(Resultado r);
-    void mostrarJugadorGanador(Jugador j);
-    void iniciar();
-    void mostrarJugadorConectado();
-    void mostrarJugadorListo();
-    void mostrarComienzoPartida();
-*/
     void mostrarSala(List<String> conectados);
 
     void mostrarError(String error);
     void mostrarTablero();
 
     void mostrarTableroPropio(EstadoCasilla[][] tableroPropio, String proxBarco);
+    void mostrarTableroRival(EstadoCasilla[][] tableroRival, String proxBarco);
+    void mostrarGanador(String nombre);
+    void comienzoPartida();
+    void turno(boolean turno);
 }

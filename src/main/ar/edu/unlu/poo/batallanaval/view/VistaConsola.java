@@ -179,4 +179,24 @@ public class VistaConsola implements IVista{
 
     }
 
+    @Override
+    public void mostrarTableroRival(EstadoCasilla[][] tableroRival, String proxBarco) {
+
+    }
+
+    @Override
+    public void mostrarGanador(String nombre) {
+
+    }
+
+    @Override
+    public void comienzoPartida() {
+
+    }
+
+    @Override
+    public void turno(boolean turno) {
+
+    }
+
 }

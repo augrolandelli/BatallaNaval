@@ -4,5 +4,6 @@ public enum EstadoCasilla {
     AGUA,
     BARCO,
     TOCADO,
-    HUNDIDO
+    HUNDIDO,
+    DESCONOCIDO
 }

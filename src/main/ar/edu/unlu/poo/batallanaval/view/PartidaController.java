@@ -22,12 +22,18 @@ public class PartidaController {
 
     private Controller controlador;
     private Button[][] botones = new Button[10][10];
+    private Button[][] botonesRival = new Button[10][10];
 
     @FXML
     private Label lblProximoBarco;
+    @FXML
+    private Label lblTurno;
 
     @FXML
     private GridPane gridTableroPropio;
+
+    @FXML
+    private GridPane gridTableroEnemigo;
 
     @FXML
     private void initialize() {
@@ -42,9 +48,23 @@ public class PartidaController {
 
                 final int f = fila;
                 final int c = col;
-                btn.setOnAction(e -> clickBoton(f,c));
+                btn.setOnAction(e -> clickBoton(f,c+1));
 
                 botones[fila][col] = btn;
+            }
+        }
+        for (int fila = 0; fila < filas; fila++) {
+            for (int col = 0; col < columnas; col++) {
+                Button btn = new Button(fila + "," + col);
+                btn.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+                gridTableroEnemigo.add(btn, col+1, fila + 1);
+
+                final int f = fila;
+                final int c = col;
+                btn.setOnAction(e -> clickBotonRival(f,c+1));
+
+                botonesRival[fila][col] = btn;
             }
         }
     }
@@ -62,27 +82,23 @@ public class PartidaController {
         alert.setContentText("Hacia donde lo ubicas?");
         alert.getButtonTypes().setAll(horizontal, vertical, cancelar);
 
-        // 3. Esperar la respuesta
         Optional<ButtonType> respuesta = alert.showAndWait();
 
-        // 4. Según lo que eligió
         if (respuesta.isPresent() && respuesta.get() == horizontal) {
-            this.controlador.posicionarBarco(fila, c + 1, "HORIZONTAL");
+            this.controlador.posicionarBarco(fila, c, "HORIZONTAL");
         } else if (respuesta.isPresent() && respuesta.get() == vertical) {
-            this.controlador.posicionarBarco(fila, c + 1, "VERTICAL");
+            this.controlador.posicionarBarco(fila, c, "VERTICAL");
         }
+    }
+
+    private void clickBotonRival(int f, int c) {
+        char fila = (char) ('A'+f);
+        this.controlador.disparar(fila, c);
     }
 
 
     public void setController(Controller controlador) {
         this.controlador = controlador;
-    }
-
-    public void mostrarTablero() {
-
-    }
-
-    public void deshabilitarDisparo() {
     }
 
     public void pintarPropio(EstadoCasilla[][] tablero) {
@@ -99,6 +115,22 @@ public class PartidaController {
         }
     }
 
+    public void pintarRival(EstadoCasilla[][] tablero) {
+        for (int i = 0; i < tablero.length; i++) {
+            for (int k = 0; k < tablero[i].length; k++) {
+                Button btn = botonesRival[i][k];
+                EstadoCasilla estado = tablero[i][k];
+                switch (estado) {
+                    case AGUA -> btn.setStyle("-fx-background-color: #1e3a5f;");
+                    case TOCADO -> btn.setStyle("-fx-background-color: #f59e0b;");
+                    case DESCONOCIDO -> btn.setStyle("-fx-background-color: #374151;");
+                    case HUNDIDO -> btn.setStyle("-fx-background-color: #dc2626;");
+                    default -> { }
+                }
+            }
+        }
+    }
+
     public void avisaProximo(String proxBarco) {
         if(proxBarco == null){
             lblProximoBarco.setText("Flota posicionada. Esperando rival.");
@@ -106,5 +138,23 @@ public class PartidaController {
             lblProximoBarco.setText("Posicionar: "+proxBarco);
         }
 
+    }
+
+    public void comienzoPartida(){
+        this.gridTableroPropio.setDisable(true);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("COMIENZA LA BATALLA");
+        alert.setContentText("Si es tu turno comienza a disparar, suerte!");
+        alert.showAndWait();
+        lblProximoBarco.setText("");
+    }
+
+    public void habilitarDisparo(boolean habilitar){
+        this.gridTableroEnemigo.setDisable(!habilitar);
+        if(habilitar){
+            lblTurno.setText("ES TU TURNO");
+        }else{
+            lblTurno.setText("TURNO DEL RIVAL");
+        }
     }
 }
