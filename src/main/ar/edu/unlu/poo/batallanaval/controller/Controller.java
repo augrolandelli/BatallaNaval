@@ -75,8 +75,9 @@ public class Controller implements IControladorRemoto {
                     ipServidor.trim(), Integer.parseInt(puertoServidor.trim()));
             cliente.iniciar(this);
         } catch (RemoteException | RMIMVCException | NumberFormatException e) {
+            e.printStackTrace();
             this.vista.mostrarError(e.getMessage());
-            System.exit(1);
+            return 0;
         }
         try{
             this.jugador = this.partida.conectarse(nombre);
