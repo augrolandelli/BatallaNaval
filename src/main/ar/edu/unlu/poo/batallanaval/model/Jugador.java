@@ -1,6 +1,8 @@
 package main.ar.edu.unlu.poo.batallanaval.model;
 
-public class Jugador {
+import java.io.Serializable;
+
+public class Jugador implements Serializable {
     private String nombre;
     private Tablero tablero;
     public Jugador(String nombre){

@@ -1,9 +1,10 @@
 package main.ar.edu.unlu.poo.batallanaval.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Barco {
+public class Barco implements Serializable {
     private String nombre;
     private int lugares;
     private boolean hundido;

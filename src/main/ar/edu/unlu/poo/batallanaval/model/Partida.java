@@ -2,6 +2,7 @@ package main.ar.edu.unlu.poo.batallanaval.model;
 
 import ar.edu.unlu.rmimvc.observer.ObservableRemoto;
 import main.ar.edu.unlu.poo.batallanaval.persistencia.Historial;
+import main.ar.edu.unlu.poo.batallanaval.persistencia.PartidaGuardada;
 import main.ar.edu.unlu.poo.batallanaval.persistencia.Persistencia;
 
 import java.io.IOException;
@@ -19,8 +20,9 @@ public class Partida extends ObservableRemoto implements IPartida {
     private Jugador ganador;
     private List<String> conectados;
     private Historial historial;
+    private boolean reanudando;
 
-    public Partida(){
+    public Partida(boolean reanudar){
         this.estado = Estado.ESPERANDO_JUGADORES;
         conectados = new ArrayList<>();
 
@@ -33,6 +35,31 @@ public class Partida extends ObservableRemoto implements IPartida {
             }
         }else{
             this.historial = new Historial();
+        }
+
+        if (reanudar && Persistencia.existeArchivo("partida.dat")) {
+            try {
+                PartidaGuardada pg = (PartidaGuardada) Persistencia.recuperar("partida.dat");
+                this.jugador1 = pg.getJugador1();
+                this.jugador2 = pg.getJugador2();
+                this.estado = pg.getEstado();
+                this.ultimoDisparo = pg.getUltimoDisparo();
+                if (pg.getTurno() == 1) this.jugadorActual = jugador1;
+                else if (pg.getTurno() == 2) this.jugadorActual = jugador2;
+                this.reanudando = true;
+            } catch (IOException | ClassNotFoundException e) {
+                System.err.println("No se pudo recuperar la partida, arranca una nueva");
+            }
+        } else {
+            Persistencia.borrar("partida.dat");
+        }
+    }
+
+    private void guardarPartida(){
+        try{
+            Persistencia.guardar(new PartidaGuardada(this.jugador1, this.jugador2, this.estado, this.getTurno(), this.ultimoDisparo), "partida.dat");
+        } catch (IOException e) {
+            System.err.println("No se pudo guardar la partida" + e.getMessage());
         }
     }
 
@@ -60,6 +87,7 @@ public class Partida extends ObservableRemoto implements IPartida {
             if(getRival(j)!=null){
                 if(getRival(j).getTablero().getProximoBarcoSinPosicionar()==null){
                     iniciar();
+                    guardarPartida();
                 }
             }
         }
@@ -105,16 +133,21 @@ public class Partida extends ObservableRemoto implements IPartida {
             historial.registrarDerrota(this.getRival(this.ganador).getNombre());
             try{
                 Persistencia.guardar(historial, "historial.dat");
+                Persistencia.borrar("partida.dat");
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
             this.notificarObservadores(Evento.GANADOR);
         }else if (disparo == Resultado.REPETIDO) {
+            guardarPartida();
             this.notificarObservadores(Evento.DISPARO);
+
         }else{
             this.jugadorActual = this.getRival(jugadorActual);
+            guardarPartida();
             this.notificarObservadores(Evento.DISPARO);
             this.notificarObservadores(Evento.CAMBIO_TURNO);
+
         }
     }
 
@@ -182,6 +215,18 @@ public class Partida extends ObservableRemoto implements IPartida {
 
     @Override
     public synchronized int conectarse(String nombre) throws RemoteException {
+        if (reanudando) {
+            if (nombre.equalsIgnoreCase(jugador1.getNombre()) && !conectados.contains(jugador1.getNombre())) {
+                conectados.add(jugador1.getNombre());
+                return 1;
+            }
+            if (nombre.equalsIgnoreCase(jugador2.getNombre()) && !conectados.contains(jugador2.getNombre())) {
+                conectados.add(jugador2.getNombre());
+                return 2;
+            }
+            throw new IllegalArgumentException("Hay una partida guardada entre "
+                    + jugador1.getNombre() + " y " + jugador2.getNombre());
+        }
         Tablero t = new Tablero(10, 10);
         Jugador j = new Jugador(nombre);
         int jugador;
@@ -229,6 +274,18 @@ public class Partida extends ObservableRemoto implements IPartida {
 
     @Override
     public synchronized void confirmarIngreso(int numero) throws RemoteException {
+        if (reanudando) {
+            notificarObservadores(Evento.JUGADOR_CONECTADO);
+            if (conectados.size() == 2) {
+                reanudando = false;
+                notificarObservadores(Evento.POSICIONAR_FLOTA);
+                if (estado == Estado.EN_CURSO) {
+                    notificarObservadores(Evento.COMIENZO_PARTIDA);
+                    notificarObservadores(Evento.DISPARO);
+                }
+            }
+            return;
+        }
         if(this.estado!=Estado.ESPERANDO_JUGADORES){
             return;
         }

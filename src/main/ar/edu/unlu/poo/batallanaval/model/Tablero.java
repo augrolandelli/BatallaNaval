@@ -1,9 +1,10 @@
 package main.ar.edu.unlu.poo.batallanaval.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Tablero {
+public class Tablero implements Serializable {
     private int filas;
     private int columnas;
     private List<Coordenada> disparosRecibidos;

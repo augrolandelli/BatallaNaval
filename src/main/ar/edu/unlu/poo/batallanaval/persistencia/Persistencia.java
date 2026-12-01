@@ -25,4 +25,8 @@ public final class Persistencia {
         }
     }
 
+    public static void borrar(String ruta){
+        new File(ruta).delete();
+    }
+
 }

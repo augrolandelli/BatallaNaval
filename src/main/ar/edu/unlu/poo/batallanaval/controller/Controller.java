@@ -86,6 +86,7 @@ public class Controller implements IControladorRemoto {
 
         } catch (RemoteException | IllegalArgumentException e) {
             vista.mostrarError(e.getMessage());
+            partida.removerObservador(this);
         }
         return this.jugador;
     }
