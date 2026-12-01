@@ -36,6 +36,7 @@ public class Partida extends ObservableRemoto implements IPartida {
         }
     }
 
+    @Override
     public synchronized void posicionarBarco(int jugador, Coordenada desde, String o) throws RemoteException {
         Orientacion orientacion;
         if(o.equals("VERTICAL")){
@@ -85,20 +86,7 @@ public class Partida extends ObservableRemoto implements IPartida {
         }
     }
 
-    public String getNombreJugador(int numero){
-        if(numero == 1){
-            return this.jugador1.getNombre();
-        }else if(numero == 2){
-            return this.jugador2.getNombre();
-        }else{
-            throw new IllegalArgumentException("No existe un jugador con ese numero");
-        }
-    }
-
-    public Barco getProximoBarco(Jugador j){
-        return j.getTablero().getProximoBarcoSinPosicionar();
-    }
-
+    @Override
     public synchronized void disparar(int numero, Coordenada c) throws RemoteException {
         if(!this.estado.equals(Estado.EN_CURSO)){
             throw new DisparoIlegalException("No se puede disparar, la partida no esta en curso");
@@ -113,7 +101,6 @@ public class Partida extends ObservableRemoto implements IPartida {
         if(rival.todosHundidos()){
             this.ganador = this.jugadorActual;
             this.estado = Estado.TERMINADA;
-            this.notificarObservadores(Evento.GANADOR);
             historial.registrarVictoria(this.ganador.getNombre());
             historial.registrarDerrota(this.getRival(this.ganador).getNombre());
             try{
@@ -121,6 +108,7 @@ public class Partida extends ObservableRemoto implements IPartida {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
+            this.notificarObservadores(Evento.GANADOR);
         }else if (disparo == Resultado.REPETIDO) {
             this.notificarObservadores(Evento.DISPARO);
         }else{
@@ -130,6 +118,7 @@ public class Partida extends ObservableRemoto implements IPartida {
         }
     }
 
+    @Override
     public List<String> getTop5(){
         return this.historial.getTop5();
     }
@@ -156,7 +145,7 @@ public class Partida extends ObservableRemoto implements IPartida {
         return ec;
     }
 
-    public void iniciar() throws RemoteException {
+    private void iniciar() throws RemoteException {
         //elejir al azar quie arranca
         int arranca = alAzar();
         this.estado = Estado.EN_CURSO;
@@ -173,11 +162,7 @@ public class Partida extends ObservableRemoto implements IPartida {
         return rand.nextBoolean() ? 1 : 2;
     }
 
-    public Jugador getJugadorActual(){
-        return this.jugadorActual;
-    }
-
-    public Jugador getRival(Jugador j){
+    private Jugador getRival(Jugador j){
         if(j.equals(jugador1)){
             return jugador2;
         }else{
@@ -185,19 +170,9 @@ public class Partida extends ObservableRemoto implements IPartida {
         }
     }
 
-    public Resultado getUltimoResultado(){
-        return this.ultimoResultado;
-    }
-
+    @Override
     public String getGanador(){
         return this.ganador.getNombre();
-    }
-
-    public Jugador getJugador1(){
-        return this.jugador1;
-    }
-    public Jugador getJugador2(){
-        return this.jugador2;
     }
 
     @Override

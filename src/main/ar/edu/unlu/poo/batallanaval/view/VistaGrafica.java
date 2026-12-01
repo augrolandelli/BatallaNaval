@@ -44,7 +44,6 @@ public class VistaGrafica implements IVista{
         Platform.runLater(() -> {
             stage.setTitle("BATALLA NAVAL");
             SalaController sala = cargar("/sala.fxml");
-            sala.setController(controlador);
             sala.mostrar(conectados);
         });
     }
@@ -53,9 +52,8 @@ public class VistaGrafica implements IVista{
     public void mostrarTablero() {
         Platform.runLater(() -> {
             stage.setTitle("BATALLA NAVAL");
-            PartidaController partidaController = cargar("/juego.fxml");
-            partidaController.setController(controlador);
-            this.juego = partidaController;
+            this.juego = cargar("/juego.fxml");
+            this.juego.setController(controlador);
         });
     }
 

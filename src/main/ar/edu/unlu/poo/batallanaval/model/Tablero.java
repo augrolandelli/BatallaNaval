@@ -26,7 +26,7 @@ public class Tablero {
         barcos.add(new Barco("Patrullero",2));
     }
 
-    public void generarCoordenadas(){
+    private void generarCoordenadas(){
         for(int i = 0; i<filas; i++){
             for(int j = 1; j<=columnas; j++){
                 char letra = (char) ('A'+i);

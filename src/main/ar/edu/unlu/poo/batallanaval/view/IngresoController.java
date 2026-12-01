@@ -40,12 +40,6 @@ public class IngresoController implements Initializable {
     @FXML
     private TextField txtPuertoServidor;
 
-    @FXML
-    private Button btnConectarSala;
-
-    @FXML
-    private Label lblErrorNombre;
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         List<String> ips = Util.getIpDisponibles();

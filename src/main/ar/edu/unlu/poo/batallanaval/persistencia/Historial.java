@@ -33,9 +33,4 @@ public class Historial implements Serializable {
     public void registrarDerrota(String nombre){
         getEstadisticas(nombre).addDerrota();
     }
-
-    public List<EstadisticasJugador> getEstadisticas(){
-        return new ArrayList<>(estadisticas.values());
-    }
-
 }
