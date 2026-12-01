@@ -109,6 +109,8 @@ public class PartidaController {
                 switch (estado) {
                     case AGUA -> btn.setStyle("-fx-background-color: #1e3a5f;");
                     case BARCO -> btn.setStyle("-fx-background-color: #9ca3af;");
+                    case TOCADO  -> btn.setStyle("-fx-background-color: #f59e0b;");
+                    case HUNDIDO -> btn.setStyle("-fx-background-color: #dc2626;");
                     default -> { }
                 }
             }

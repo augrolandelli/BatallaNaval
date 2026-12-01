@@ -23,6 +23,10 @@ public class Tablero {
 
         this.generarCoordenadas();
 
+        barcos.add(new Barco("PORTAAVIONES",5));
+        barcos.add(new Barco("ACORAZADO",4));
+        barcos.add(new Barco("DESTRUCTOR",3));
+        barcos.add(new Barco("SUBMARINO",3));
         barcos.add(new Barco("Patrullero",2));
     }
 

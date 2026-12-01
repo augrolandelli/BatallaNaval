@@ -11,7 +11,7 @@ public class AppServidor{
 
     public static void main(String[] args) throws RMIMVCException, RemoteException {
         IPartida partida = new Partida();
-        Servidor servidor = new Servidor("127.0.0.1", 8888);
+        Servidor servidor = new Servidor("192.168.1.113", 8888);
         servidor.iniciar(partida);
         System.out.println("inicio");
     }
