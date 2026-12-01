@@ -19,4 +19,6 @@ public interface IVista {
     void mostrarGanador(String nombre, List<String> top5);
     void comienzoPartida();
     void turno(boolean turno);
+
+    void mostrarDisparo(String ultimoDisparo);
 }

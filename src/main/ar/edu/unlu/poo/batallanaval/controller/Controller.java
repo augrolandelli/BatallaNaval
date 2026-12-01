@@ -46,6 +46,7 @@ public class Controller implements IControladorRemoto {
                 case DISPARO -> {
                     this.refrescarTablero();
                     this.vista.mostrarTableroRival(partida.getTableroRival(this.jugador), null);
+                    this.vista.mostrarDisparo(partida.getUltimoDisparo());
                 }
                 case COMIENZO_PARTIDA -> {
                     this.vista.comienzoPartida();

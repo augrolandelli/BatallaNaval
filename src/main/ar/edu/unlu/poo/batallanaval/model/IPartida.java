@@ -17,4 +17,5 @@ public interface IPartida extends IObservableRemoto {
     EstadoCasilla[][] getTableroRival(int numero)throws RemoteException;
     String getGanador()throws RemoteException;
     List<String> getTop5()throws RemoteException;
+    String getUltimoDisparo() throws RemoteException;
 }

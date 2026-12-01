@@ -15,7 +15,7 @@ public class Partida extends ObservableRemoto implements IPartida {
     private Jugador jugador2;
     private Estado estado;
     private Jugador jugadorActual;
-    private Resultado ultimoResultado;
+    private String ultimoDisparo;
     private Jugador ganador;
     private List<String> conectados;
     private Historial historial;
@@ -96,7 +96,7 @@ public class Partida extends ObservableRemoto implements IPartida {
         }
         Tablero rival = this.getRival(jugadorActual).getTablero();
         Resultado disparo = rival.disparar(c);
-        this.ultimoResultado = disparo;
+        this.ultimoDisparo = jugadorActual.getNombre() + " disparo a " + c.getFila() + c.getColumna() + ": " + disparo;
 
         if(rival.todosHundidos()){
             this.ganador = this.jugadorActual;
@@ -121,6 +121,11 @@ public class Partida extends ObservableRemoto implements IPartida {
     @Override
     public List<String> getTop5(){
         return this.historial.getTop5();
+    }
+
+    @Override
+    public String getUltimoDisparo() throws RemoteException {
+        return this.ultimoDisparo;
     }
 
     @Override

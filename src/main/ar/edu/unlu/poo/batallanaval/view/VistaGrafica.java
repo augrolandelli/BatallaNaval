@@ -110,6 +110,12 @@ public class VistaGrafica implements IVista{
 
     }
 
+    @Override
+    public void mostrarDisparo(String ultimoDisparo) {
+        Platform.runLater(() -> {
+            this.juego.avisaProximo(ultimoDisparo);
+        });
+    }
 
     @Override
     public void mostrarError(String error) {
